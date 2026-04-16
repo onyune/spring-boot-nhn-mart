@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>고객 문의 답변하기</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+  <h2>고객 문의 답변하기</h2>
+
+  <div class="detail-box">
+    <h3 th:text="${inquiry.title}"></h3>
+    <p>
+      <strong>고객 ID:</strong> <span th:text="${inquiry.author}"></span> |
+      <strong>분류:</strong> <span th:text="${inquiry.category.name}"></span> |
+      <strong>작성일:</strong> <span th:text="${#temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+    </p>
+    <hr>
+    <p style="white-space: pre-wrap;" th:text="${inquiry.content}"></p>
+
+    <div th:if="${!inquiry.files.isEmpty()}">
+      <hr>
+      <h4>첨부 이미지</h4>
+      <div th:each="file : ${inquiry.files}">
+        <a th:href="@{'data:image/jpeg;base64,' + ${file.base64Data}}"
+           th:download="${file.originalFileName}"
+           target="_blank">
+          <img th:src="@{'data:image/jpeg;base64,' + ${file.base64Data}}"
+               class="img-preview"
+               alt="첨부파일"
+               style="max-width: 200px; height: auto;"> </a>
+      </div>
+    </div>
+  </div>
+
+  <form th:action="@{/cs/admin/answer/{id}(id=${inquiry.id})}" method="post">
+    <div class="form-group">
+      <label for="answerContent">답변 내용</label>
+      <textarea id="answerContent" name="answerContent" required maxlength="40000"></textarea>
+    </div>
+
+    <div style="text-align: right;">
+      <a th:href="@{/cs/admin}" class="btn btn-secondary">취소</a>
+      <button type="submit" class="btn">답변 등록</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

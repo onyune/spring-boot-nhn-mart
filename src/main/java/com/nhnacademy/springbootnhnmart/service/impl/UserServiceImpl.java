@@ -1,6 +1,7 @@
 package com.nhnacademy.springbootnhnmart.service.impl;
 
 import com.nhnacademy.springbootnhnmart.domain.User;
+import com.nhnacademy.springbootnhnmart.dto.LoginRequest;
 import com.nhnacademy.springbootnhnmart.exception.UserNotFoundException;
 import com.nhnacademy.springbootnhnmart.repository.UserRepository;
 import com.nhnacademy.springbootnhnmart.service.UserService;
@@ -23,5 +24,10 @@ public class UserServiceImpl implements UserService {
             throw new UserNotFoundException(userId);
         }
         return user;
+    }
+
+    @Override
+    public boolean matches(LoginRequest loginRequest) {
+        return userRepository.count(loginRequest.id(), loginRequest.password()) > 0;
     }
 }

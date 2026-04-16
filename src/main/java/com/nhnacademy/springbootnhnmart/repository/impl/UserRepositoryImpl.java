@@ -20,7 +20,7 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public User findById(String id) {
         Connection connection = DataSourceUtils.getConnection(dataSource);
-        String sql = "SELECT (id, password ,name, role) FROM users WHERE id=?";
+        String sql = "SELECT id, password ,name, role FROM users WHERE id=?";
         try(PreparedStatement psmt = connection.prepareStatement(sql)){
             psmt.setString(1, id);
             try(ResultSet rs = psmt.executeQuery()){
@@ -37,5 +37,26 @@ public class UserRepositoryImpl implements UserRepository {
             DataSourceUtils.releaseConnection(connection, dataSource);
         }
         return null;
+    }
+
+    @Override
+    public int count(String id, String password) {
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+        String sql = "SELECT COUNT(*) FROM users WHERE id=? AND password=?";
+
+        try(PreparedStatement psmt = connection.prepareStatement(sql)){
+            psmt.setString(1, id);
+            psmt.setString(2, password);
+            try(ResultSet rs = psmt.executeQuery()){
+                if(rs.next()){
+                    return rs.getInt(1);
+                }
+            }
+        }catch (SQLException e){
+            throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
+        }
+        return 0;
     }
 }

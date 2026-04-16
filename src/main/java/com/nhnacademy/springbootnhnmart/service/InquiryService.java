@@ -11,5 +11,5 @@ public interface InquiryService {
     Inquiry getInquiry(Long inquiryId);
     List<Inquiry> getInquiryByUserId(String userId);
     List<Inquiry> getInquiryByStatus(InquiryStatus status);
-    List<Inquiry> getInquiryByCategory(Category category);
+    List<Inquiry> getInquiryByCategory(Category category, String userId);
 }
