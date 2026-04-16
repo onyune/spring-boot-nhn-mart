@@ -55,9 +55,9 @@ public class InquiryServiceImpl implements InquiryService {
     }
 
     @Override
-    public List<Inquiry> getInquiryByCategory(Category category) {
+    public List<Inquiry> getInquiryByCategory(Category category, String userId) {
         validation(category, "category");
-        return inquiryRepository.findByCategoryOrderByCreatedAtDesc(category);
+        return inquiryRepository.findByCategoryOrderByCreatedAtDesc(category, userId);
     }
 
     private void validation(Object object, String validateName){

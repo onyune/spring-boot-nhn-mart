@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>CS 관리자 - 미답변 문의 목록</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h2>미답변 고객 문의 목록</h2>
+    <div>
+      <span th:text="${session.id} + ' 담당자님'"></span>
+      <a th:href="@{/logout}" class="btn btn-danger" style="margin-left:10px;">로그아웃</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+    <tr>
+      <th>제목</th>
+      <th>분류</th>
+      <th>작성자(ID)</th>
+      <th>작성일시</th>
+      <th>작업</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="inq : ${inquires}">
+      <td th:text="${inq.title}"></td>
+      <td th:text="${inq.category.name}"></td>
+      <td th:text="${inq.author}"></td>
+      <td th:text="${#temporals.format(inq.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+      <td>
+        <a th:href="@{/cs/admin/answer/{id}(id=${inq.id})}" class="btn">답변하기</a>
+      </td>
+    </tr>
+    <tr th:if="${inquires.isEmpty()}">
+      <td colspan="5" style="text-align:center;">미답변 문의가 없습니다.</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

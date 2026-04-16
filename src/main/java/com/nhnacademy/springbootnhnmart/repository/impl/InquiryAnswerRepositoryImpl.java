@@ -28,6 +28,8 @@ public class InquiryAnswerRepositoryImpl implements InquiryAnswerRepository {
             return psmt.executeUpdate();
         }catch (SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
 
@@ -51,6 +53,8 @@ public class InquiryAnswerRepositoryImpl implements InquiryAnswerRepository {
             }
         }catch(SQLException e){
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
         return null;
     }

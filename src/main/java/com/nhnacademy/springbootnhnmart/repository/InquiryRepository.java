@@ -22,7 +22,7 @@ public interface InquiryRepository {
     List<Inquiry> findByStatusOrderByCreatedAtDesc(InquiryStatus status);
 
     // <카테고리> 로 찾기 가장 최근에 문의한 글이 상단에 위치
-    List<Inquiry> findByCategoryOrderByCreatedAtDesc(Category category);
+    List<Inquiry> findByCategoryOrderByCreatedAtDesc(Category category, String userId);
 
     void updateStatus(Long inquiryId);
 }

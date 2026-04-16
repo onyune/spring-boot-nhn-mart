@@ -48,6 +48,8 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             throw new SQLException("ID 생성 실패");
         } catch (SQLException e) {
             throw new RuntimeException("문의글 DB 저장 실패", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
 
@@ -73,6 +75,8 @@ public class InquiryRepositoryImpl implements InquiryRepository {
 
         } catch (SQLException | java.io.IOException e) {
             throw new RuntimeException("파일 DB 저장 실패", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
 
@@ -95,6 +99,8 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException("문의글 조회 중 오류가 발생했습니다.", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
 
         return inquiryMap.isEmpty() ? null : inquiryMap.values().iterator().next();
@@ -119,6 +125,8 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException("문의글 조회 중 오류가 발생했습니다.", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
         return new ArrayList<>(inquiryMap.values());
     }
@@ -143,30 +151,35 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException("문의글 조회 중 오류가 발생했습니다.", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
         return new ArrayList<>(inquiryMap.values());
     }
 
     @Override
-    public List<Inquiry> findByCategoryOrderByCreatedAtDesc(Category category) {
+    public List<Inquiry> findByCategoryOrderByCreatedAtDesc(Category category, String userId) {
         Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "SELECT i.id AS inquiry_id, i.title, i.category, i.content, i.author_id, i.status, i.created_at, "
                 + "f.id AS file_id, f.file_name, f.file_data "
                 + "FROM inquiries i "
                 + "LEFT JOIN inquiry_files f ON i.id = f.inquiry_id "
-                + "WHERE i.category = ? "
+                + "WHERE i.category = ? AND i.author_id=?"
                 + "ORDER BY i.created_at DESC";
 
         Map<Long, Inquiry> inquiryMap = new LinkedHashMap<>();
 
         try (PreparedStatement psmt = connection.prepareStatement(sql)) {
             psmt.setString(1, category.name());
+            psmt.setString(2, userId);
 
             try (ResultSet rs = psmt.executeQuery()) {
                 extractInquiryData(rs, inquiryMap);
             }
         } catch (SQLException e) {
             throw new RuntimeException("문의글 조회 중 오류가 발생했습니다.", e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
         return new ArrayList<>(inquiryMap.values());
     }
@@ -181,6 +194,8 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             psmt.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException(e);
+        }finally {
+            DataSourceUtils.releaseConnection(connection, dataSource);
         }
     }
 
