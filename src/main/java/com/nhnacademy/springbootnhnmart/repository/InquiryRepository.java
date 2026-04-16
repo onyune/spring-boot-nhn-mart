@@ -1,7 +1,6 @@
 package com.nhnacademy.springbootnhnmart.repository;
 
 import com.nhnacademy.springbootnhnmart.domain.Inquiry;
-import com.nhnacademy.springbootnhnmart.domain.InquiryFile;
 import com.nhnacademy.springbootnhnmart.domain.enums.Category;
 import com.nhnacademy.springbootnhnmart.domain.enums.InquiryStatus;
 import com.nhnacademy.springbootnhnmart.dto.InquiryRegisterRequest;
@@ -11,7 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 public interface InquiryRepository {
     // 문의 글 저장
     long saveInquiryOnly(InquiryRegisterRequest inquiry, String userId);
-    List<InquiryFile> saveFilesInquiry(long inquiryId, List<MultipartFile> files);
+    void saveFilesInquiry(long inquiryId, List<MultipartFile> files);
 
     // 문의 아이디로 해당 문의 찾기
     Inquiry findById(Long id);
@@ -24,4 +23,6 @@ public interface InquiryRepository {
 
     // <카테고리> 로 찾기 가장 최근에 문의한 글이 상단에 위치
     List<Inquiry> findByCategoryOrderByCreatedAtDesc(Category category);
+
+    void updateStatus(Long inquiryId);
 }
