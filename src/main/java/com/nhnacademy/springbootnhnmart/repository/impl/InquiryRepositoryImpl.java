@@ -52,10 +52,9 @@ public class InquiryRepositoryImpl implements InquiryRepository {
     }
 
     @Override
-    public List<InquiryFile> saveFilesInquiry(long inquiryId, List<MultipartFile> files) {
+    public void saveFilesInquiry(long inquiryId, List<MultipartFile> files) {
         Connection connection = DataSourceUtils.getConnection(dataSource);
         String sql = "INSERT INTO inquiry_files(inquiry_id, file_name, file_data) VALUES(?,?,?)";
-        List<InquiryFile> domainFiles = new ArrayList<>();
 
         try (PreparedStatement psmt = connection.prepareStatement(sql)) {
             for (MultipartFile file : files) {
@@ -69,10 +68,9 @@ public class InquiryRepositoryImpl implements InquiryRepository {
                 psmt.setString(3, base64String);
                 psmt.addBatch();
 
-                domainFiles.add(new InquiryFile(null, originalFilename, base64String));
             }
             psmt.executeBatch();
-            return domainFiles;
+
         } catch (SQLException | java.io.IOException e) {
             throw new RuntimeException("파일 DB 저장 실패", e);
         }
@@ -172,6 +170,19 @@ public class InquiryRepositoryImpl implements InquiryRepository {
         }
         return new ArrayList<>(inquiryMap.values());
     }
+    @Override
+    public void updateStatus(Long inquiryId) {
+        Connection connection = DataSourceUtils.getConnection(dataSource);
+        String sql = "UPDATE inquiries SET status=? WHERE id=?";
+
+        try(PreparedStatement psmt=connection.prepareStatement(sql) ){
+            psmt.setString(1, InquiryStatus.ANSWERED.name());
+            psmt.setLong(2, inquiryId);
+            psmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     private void extractInquiryData(ResultSet rs, Map<Long, Inquiry> inquiryMap) throws SQLException {
         while (rs.next()) {
@@ -203,4 +214,6 @@ public class InquiryRepositoryImpl implements InquiryRepository {
             }
         }
     }
+
+
 }
