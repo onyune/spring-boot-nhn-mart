@@ -1,48 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>문의 상세</title>
-  <link rel="stylesheet" th:href="@{/css/style.css}">
-  <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <title>문의 상세</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" href="data:,">
 </head>
 <body>
 <div class="container">
-  <h2>문의 상세</h2>
-  <div class="detail-box">
-    <h3 th:text="${inquiry.title}"></h3>
-    <p>
-      <strong>분류:</strong> <span th:text="${inquiry.category.name}"></span> |
-      <strong>상태:</strong> <span th:class="'status-badge status-' + ${inquiry.status.name()}" th:text="${inquiry.status.name}"></span> |
-      <strong>작성일:</strong> <span th:text="${#temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
-    </p>
-    <hr>
-    <p style="white-space: pre-wrap;" th:text="${inquiry.content}"></p>
+    <h2>문의 상세</h2>
+    <div class="detail-box">
+        <h3 th:text="${inquiry.title}"></h3>
+        <p>
+            <strong>분류:</strong> <span th:text="${inquiry.category.name}"></span> |
+            <strong>상태:</strong> <span th:class="'status-badge status-' + ${inquiry.status.name()}"
+                                       th:text="${inquiry.status.name}"></span> |
+            <strong>작성일:</strong> <span th:text="${#temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+        </p>
+        <hr>
+        <p style="white-space: pre-wrap;" th:text="${inquiry.content}"></p>
 
-    <div th:if="${!inquiry.files.isEmpty()}">
-      <hr>
-      <h4>첨부 이미지</h4>
-      <div th:each="file : ${inquiry.files}">
-        <a th:href="@{'data:image/jpeg;base64,' + ${file.base64Data}}" target="_blank">
-          <img th:src="@{'data:image/jpeg;base64,' + ${file.base64Data}}" class="img-preview" alt="첨부파일">
-        </a>
-      </div>
+        <div th:if="${!inquiry.files.isEmpty()}">
+            <hr>
+            <h4>첨부 이미지</h4>
+            <div th:each="file : ${inquiry.files}">
+                <a th:href="@{'data:image/jpeg;base64,' + ${file.base64Data}}"
+                   th:download="${file.originalFileName}"
+                   target="_blank">
+                    <img th:src="@{'data:image/jpeg;base64,' + ${file.base64Data}}"
+                         class="img-preview"
+                         alt="첨부파일"
+                         style="max-width: 200px; height: auto;"> </a>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <div th:if="${inquiryAnswer != null}" class="detail-box" style="background-color: #e9ecef;">
-    <h3>답변 내용</h3>
-    <p>
-      <strong>답변자 (CS담당자):</strong> <span th:text="${inquiryAnswer.managerId}"></span> |
-      <strong>답변일:</strong> <span th:text="${#temporals.format(inquiryAnswer.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
-    </p>
-    <hr>
-    <p style="white-space: pre-wrap;" th:text="${inquiryAnswer.answerContent}"></p>
-  </div>
+    <div th:if="${inquiryAnswer != null}" class="detail-box" style="background-color: #e9ecef;">
+        <h3>답변 내용</h3>
+        <p>
+            <strong>답변자 (CS담당자):</strong> <span th:text="${inquiryAnswer.managerId}"></span> |
+            <strong>답변일:</strong> <span
+                th:text="${#temporals.format(inquiryAnswer.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+        </p>
+        <hr>
+        <p style="white-space: pre-wrap;" th:text="${inquiryAnswer.answerContent}"></p>
+    </div>
 
-  <div style="text-align: right;">
-    <a th:href="@{/cs}" class="btn">목록으로</a>
-  </div>
+    <div style="text-align: right;">
+        <a th:href="@{/cs}" class="btn">목록으로</a>
+    </div>
 </div>
 </body>
 </html>

@@ -35,14 +35,14 @@ public class CsManagerController {
     }
 
     @GetMapping("/answer/{inquiryId}")
-    public String inquiryAnswerForm(@PathVariable("inquiryId")Long inquiryId, Model model){
+    public String inquiryAnswerForm(@PathVariable Long inquiryId, Model model){
         Inquiry inquiry = inquiryService.getInquiry(inquiryId);
         model.addAttribute("inquiry", inquiry);
         return "/admin/inquiryForm";
     }
 
     @PostMapping("/answer/{inquiryId}")
-    public String inquiryAnswer(@PathVariable("inquiryId")Long inquiryId,
+    public String inquiryAnswer(@PathVariable Long inquiryId,
                                 @Valid @ModelAttribute InquiryAnswerRegisterRequest registerRequest,
                                 BindingResult bindingResult,
                                 @SessionAttribute("id")String managerId){

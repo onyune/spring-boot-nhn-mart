@@ -34,10 +34,6 @@ public class Inquiry {
         this.files = new ArrayList<>(files);
     }
 
-    public void setAnswer(InquiryAnswer answer){
-        this.answer=answer;
-        this.status=InquiryStatus.ANSWERED;
-    }
     public void addFile (InquiryFile file){
         this.files.add(file);
     }

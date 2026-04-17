@@ -8,11 +8,6 @@ public record User(
         String name,
         Role role
 ) {
-    private static final String MASK = "*****";
-
-    public User constructPasswordMaskedUser(){
-        return new User(this.id, MASK, this.name, this.role);
-    }
     public boolean isCsAdmin(){
         return Role.CS_ADMIN.equals(this.role);
     }

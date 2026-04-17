@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class LoginController {
     private final UserService userService;
 
-    @GetMapping("/login")
+    @GetMapping({"/login", "/"})
     public String loginForm(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if(session!=null && session.getAttribute("id")!=null){
